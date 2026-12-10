@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ons Ben Hassine – Étudiante en informatique de gestion</title>
+<meta name="description" content="Site personnel d'Ons Ben Hassine, étudiante en informatique de gestion à l'ESSECT, et présentation de son projet Hikaya.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== 1. Couleurs et polices (modifiables ici) ===== */
+:root{
+  --encre:#12233F;      /* texte principal */
+  --bleu:#1E5AA8;       /* bleu de Sidi Bou Saïd */
+  --ciel:#E8F0FA;       /* fond clair */
+  --or:#E3A92B;         /* touche dorée */
+  --blanc:#FFFFFF;
+  --rose:#E63E8B;
+  --turquoise:#0FA9A3;
+  --orange:#FF8A3D;
+  --violet:#6C4AB6;
+  --jaune:#FFC93C;
+  --accent:var(--rose);
+  --titre:"Fraunces", Georgia, serif;
+  --texte:"DM Sans", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--texte);color:var(--encre);background:var(--blanc);line-height:1.65;font-size:1.05rem}
+a{color:var(--bleu)}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.conteneur{max-width:1000px;margin:0 auto;padding:0 1.25rem}
+section{padding:4.5rem 0}
+h2{font-family:var(--titre);font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;margin-bottom:1.5rem}
+h2::after{content:"";display:block;width:80px;height:7px;border-radius:4px;background:var(--accent);margin-top:.6rem}
+h3{font-size:1.1rem;margin-bottom:.35rem}
+
+/* ===== 2. Menu ===== */
+header{position:sticky;top:0;background:rgba(255,255,255,.95);border-bottom:1px solid #d9e3f1;z-index:10}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;padding:.8rem 1.25rem;max-width:1000px;margin:0 auto}
+nav strong{font-family:var(--titre)}
+nav ul{display:flex;gap:1.1rem;list-style:none;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--encre);font-weight:500}
+nav a:hover{color:var(--rose)}
+
+/* ===== 3. Accueil ===== */
+.accueil{background:linear-gradient(135deg,var(--bleu) 0%,var(--violet) 55%,var(--rose) 100%);color:var(--blanc);padding:5rem 0 4.5rem}
+.accueil h1{font-family:var(--titre);font-weight:800;font-size:clamp(2.6rem,8vw,5.2rem);line-height:1.02;max-width:12ch}
+.accueil p{max-width:38rem;margin-top:1.4rem;font-size:1.2rem}
+.accueil .btn-plein{background:var(--jaune);border-color:var(--jaune);color:var(--encre)}
+.accueil .btn-plein:hover{background:var(--blanc);border-color:var(--blanc)}
+.accueil .btn-vide{border-color:var(--blanc);color:var(--blanc)}
+.accueil .btn-vide:hover{background:var(--blanc);color:var(--violet)}
+.pastilles{display:flex;gap:.6rem;margin-top:2.5rem}
+.pastilles span{width:18px;height:18px;border-radius:50%}
+.boutons{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+.btn{display:inline-block;padding:.75rem 1.4rem;border-radius:6px;font-weight:700;text-decoration:none;border:2px solid var(--bleu);cursor:pointer;font-family:inherit;font-size:1rem}
+.btn-plein{background:var(--bleu);color:var(--blanc)}
+.btn-plein:hover{background:var(--encre);border-color:var(--encre)}
+.btn-vide{background:transparent;color:var(--bleu)}
+.btn-vide:hover{background:var(--blanc)}
+
+/* ===== 4. Parcours (vraie chronologie) ===== */
+.chrono{list-style:none;border-left:4px solid var(--accent);padding-left:1.5rem;max-width:42rem}
+.chrono li{margin-bottom:1.6rem;position:relative}
+.chrono li::before{content:"";position:absolute;left:calc(-1.5rem - 10px);top:.35rem;width:16px;height:16px;border-radius:50%;border:3px solid #FFF6DC}
+.chrono li:nth-child(1)::before{background:var(--rose)}
+.chrono li:nth-child(2)::before{background:var(--bleu)}
+.chrono li:nth-child(3)::before{background:var(--turquoise)}
+.chrono time{font-weight:700;color:var(--violet)}
+.chrono ul{margin:.4rem 0 0 1.1rem}
+
+/* ===== 5. Compétences ===== */
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
+.groupe{border-top:6px solid var(--c);padding-top:.8rem}
+.groupe:nth-child(1){--c:var(--bleu);--f:#DCE8F8}
+.groupe:nth-child(2){--c:var(--rose);--f:#FFE0EE}
+.groupe:nth-child(3){--c:var(--turquoise);--f:#CFF1EF}
+.groupe:nth-child(4){--c:var(--orange);--f:#FFE3CC}
+.puces{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.puces span{background:var(--f);padding:.25rem .8rem;border-radius:99px;font-weight:700;font-size:.95rem}
+.note{margin-top:1.5rem;font-style:italic}
+
+/* ===== 6. Projet Hikaya ===== */
+.hikaya{background:#2B1D63;color:var(--blanc)}
+.hikaya h2{color:var(--blanc)}
+.hikaya a{color:var(--or)}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
+.hikaya .intro p+p{margin-top:1rem}
+.demo{background:var(--blanc);color:var(--encre);border-radius:10px;padding:1.5rem;border-top:8px solid var(--rose)}
+.demo h3{font-family:var(--titre);font-size:1.3rem}
+.entree{background:var(--ciel);border-radius:6px;padding:.8rem 1rem;margin:.8rem 0 1rem;font-size:.97rem}
+.etapes{list-style:none;margin:1rem 0}
+.etapes li{padding:.55rem 0 .55rem 2rem;position:relative;color:#7a879b}
+.etapes li::before{content:"";position:absolute;left:0;top:.8rem;width:14px;height:14px;border-radius:50%;border:2px solid #b8c4d6}
+.etapes li.en-cours{color:var(--encre);font-weight:700}
+.etapes li.en-cours::before{border-color:var(--or);background:var(--or)}
+.etapes li.fini{color:var(--encre)}
+.etapes li.fini::before{border-color:var(--bleu);background:var(--bleu)}
+.resultat{margin-top:1rem}
+.langues{display:flex;gap:.4rem;margin-bottom:.6rem}
+.langues button{border:2px solid var(--bleu);background:var(--blanc);color:var(--bleu);padding:.3rem .9rem;border-radius:6px;font-weight:700;cursor:pointer;font-family:inherit}
+.langues button[aria-pressed="true"]{background:var(--bleu);color:var(--blanc)}
+.texte-final{border-left:4px solid var(--or);padding:.6rem 1rem;background:#fff8e6;min-height:5rem}
+.texte-final[lang="ar"]{direction:rtl;text-align:right;border-left:0;border-right:4px solid var(--or)}
+.mention{font-size:.85rem;color:#5b6a80;margin-top:.8rem}
+[hidden]{display:none !important}
+
+/* ===== 7. Autres sections ===== */
+.deux-simple{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+footer{background:linear-gradient(135deg,var(--bleu),var(--turquoise));color:var(--blanc);padding:3.5rem 0 2rem}
+footer a{color:var(--jaune);font-weight:700}
+footer p{margin-bottom:.4rem}
+.copy{margin-top:2rem;font-size:.9rem;color:#E8F0FA}
+
+@media (max-width:760px){
+  .deux,.deux-simple{grid-template-columns:1fr}
+  section{padding:3.2rem 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav aria-label="Navigation principale">
+    <strong>Ons Ben Hassine</strong>
+    <ul>
+      <li><a href="#parcours">Parcours</a></li>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#hikaya">Projet Hikaya</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<!-- ===== ACCUEIL ===== -->
+<section class="accueil">
+  <div class="conteneur">
+    <h1>Ons Ben Hassine</h1>
+    <p>Étudiante en 2<sup>e</sup> année d'informatique de gestion à l'ESSECT, je cherche un stage en informatique pour mettre en pratique la programmation, le web et les bases de données.</p>
+    <div class="boutons">
+      <a class="btn btn-plein" href="#hikaya">Voir mon projet Hikaya</a>
+      <a class="btn btn-vide" href="#contact">Me contacter</a>
+    </div>
+    <div class="pastilles" aria-hidden="true"><span style="background:var(--jaune)"></span><span style="background:var(--turquoise)"></span><span style="background:var(--orange)"></span><span style="background:var(--rose)"></span><span style="background:var(--blanc)"></span></div>
+  </div>
+</section>
+
+<!-- ===== PARCOURS ===== -->
+<section id="parcours" style="background:#FFF6DC;--accent:var(--orange)">
+  <div class="conteneur">
+    <h2>Mon parcours</h2>
+    <ol class="chrono">
+      <li>
+        <time>2024</time>
+        <h3>Baccalauréat, section Économie</h3>
+        <p>Mention Bien.</p>
+      </li>
+      <li>
+        <time>2025 – aujourd'hui</time>
+        <h3>Informatique de gestion, 2<sup>e</sup> année</h3>
+        <p>École Supérieure des Sciences Économiques et Commerciales de Tunis (ESSECT). Projets en programmation, web et SQL.</p>
+      </li>
+      <li>
+        <time>Septembre 2025 – Septembre 2026</time>
+        <h3>Employée polyvalente</h3>
+        <p>Magasin de fournitures scolaires et de matériel de beaux-arts.</p>
+        <ul>
+          <li>Gestion du stock du magasin</li>
+          <li>Tenue de la caisse et encaissement des clients</li>
+          <li>Conseil aux clients dans le choix de leurs produits</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== COMPÉTENCES ===== -->
+<section id="competences" style="background:#E4F7F6;--accent:var(--turquoise)">
+  <div class="conteneur">
+    <h2>Mes compétences</h2>
+    <div class="grille">
+      <div class="groupe"><h3>Programmation</h3>
+        <div class="puces"><span>C</span><span>C#</span><span>Java</span><span>JavaScript</span></div></div>
+      <div class="groupe"><h3>Développement web</h3>
+        <div class="puces"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div>
+      <div class="groupe"><h3>Bases de données</h3>
+        <div class="puces"><span>SQL</span></div></div>
+      <div class="groupe"><h3>Bureautique</h3>
+        <div class="puces"><span>Excel</span></div></div>
+    </div>
+    <p class="note">Niveau débutant, en progression constante.</p>
+  </div>
+</section>
+
+<!-- ===== PROJET HIKAYA ===== -->
+<section id="hikaya" class="hikaya" style="--accent:var(--jaune)">
+  <div class="conteneur">
+    <h2>Hikaya : l'histoire de chaque objet artisanal</h2>
+    <div class="deux">
+      <div class="intro">
+        <p>Beaucoup d'artisans tunisiens fabriquent de beaux produits mais ne savent pas les présenter en ligne : peu de temps, difficulté à écrire en français ou en anglais, et souvent une simple photo avec un prix.</p>
+        <p><strong>Ma solution :</strong> l'artisan envoie une photo et un message vocal en darija. Hikaya (« histoire » en arabe) rédige l'histoire du produit et des publications prêtes à publier en arabe, français et anglais.</p>
+        <p><strong>Trois fonctionnalités</strong></p>
+        <ul style="margin-left:1.2rem">
+          <li>Transformer un vocal et une photo en fiche produit claire</li>
+          <li>Générer un récit et des publications pour Instagram, Facebook et une boutique en ligne</li>
+          <li>Créer une page vitrine avec un QR code à coller sur le produit</li>
+        </ul>
+        <p><strong>Approche IA :</strong> multi-agents + RAG. Un agent écoute, un agent conteur rédige, un agent contrôleur vérifie. Le RAG s'appuie sur le catalogue de l'artisan pour ne rien inventer.</p>
+        <p><a class="btn" style="background:var(--jaune);border-color:var(--jaune);color:var(--encre)" href="Hikaya-description.pdf" target="_blank" rel="noopener">Lire la description complète (PDF)</a></p>
+      </div>
+
+      <!-- Démonstration simulée -->
+      <div class="demo">
+        <h3>Essayer le scénario de Fatma</h3>
+        <p>Potière à Nabeul, elle veut vendre un plat en céramique.</p>
+        <div class="entree">
+          <strong>Photo</strong> du plat · <strong>Vocal en darija</strong> : « peint à la main, 30 cm, trois jours de travail, 45 DT »
+        </div>
+        <button class="btn btn-plein" id="lancer" type="button">Lancer la démonstration</button>
+
+        <ol class="etapes" id="etapes" aria-live="polite" hidden>
+          <li>Agent écoute : transcrit le vocal et extrait les infos clés</li>
+          <li>Agent conteur : consulte le catalogue et rédige en 3 langues</li>
+          <li>Agent contrôleur : compare le texte au vocal et au catalogue</li>
+          <li>Validation par l'artisan</li>
+        </ol>
+
+        <div class="resultat" id="resultat" hidden>
+          <div class="langues" role="group" aria-label="Choisir la langue">
+            <button type="button" data-lang="fr" aria-pressed="true">Français</button>
+            <button type="button" data-lang="en" aria-pressed="false">English</button>
+            <button type="button" data-lang="ar" aria-pressed="false">العربية</button>
+          </div>
+          <p class="texte-final" id="texte-final" lang="fr"></p>
+        </div>
+        <p class="mention">Démonstration simulée avec des données fictives : aucune IA réelle n'est appelée dans cette version.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AUTRES ACTIVITÉS ===== -->
+<section style="background:#FFE9F2">
+  <div class="conteneur deux-simple">
+    <div style="--accent:var(--rose)">
+      <h2>Violon</h2>
+      <p>Violoniste professionnelle depuis l'enfance, j'y ai appris la rigueur, la persévérance et le travail en groupe : des qualités que j'applique aussi dans mes projets informatiques.</p>
+    </div>
+    <div style="--accent:var(--turquoise)">
+      <h2>Langues</h2>
+      <p><strong>Arabe</strong> : langue maternelle<br>
+         <strong>Français</strong> : courant (B2)<br>
+         <strong>Anglais</strong> : courant (B2)</p>
+      <p style="margin-top:.8rem">Sociable, organisée, sérieuse et attachée au travail d'équipe.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== CONTACT ===== -->
+<footer id="contact" style="--accent:var(--jaune)">
+  <div class="conteneur">
+    <h2>Me contacter</h2>
+    <p>Je cherche un stage en informatique. Écrivez-moi ou retrouvez-moi sur LinkedIn.</p>
+    <p><a href="mailto:onsbenhassine2058@gmail.com">onsbenhassine2058@gmail.com</a></p>
+    <p><a href="https://www.linkedin.com/in/ons-ben-hassine-545393453" target="_blank" rel="noopener">Profil LinkedIn</a></p>
+    <p>Ariana, Tunisie</p>
+    <p class="copy">© 2026 Ons Ben Hassine</p>
+  </div>
+</footer>
+
+<script>
+/* ===== Démonstration Hikaya ===== */
+// 1) Les textes générés dans les trois langues (exemple fictif)
+const textes = {
+  fr: "Peint à la main à Nabeul par Fatma, ce plat de 30 cm a demandé trois jours de travail. Une pièce unique, 45 DT.",
+  en: "Hand-painted in Nabeul by Fatma, this 30 cm dish took three days of work. A one-of-a-kind piece, 45 DT.",
+  ar: "رُسم يدويًا في نابل على يد فاطمة، وقد استغرق هذا الطبق ذو الثلاثين سنتيمترًا ثلاثة أيام من العمل. قطعة فريدة، 45 دينارًا."
+};
+
+// 2) Récupération des éléments de la page
+const bouton = document.getElementById("lancer");
+const etapes = document.getElementById("etapes");
+const resultat = document.getElementById("resultat");
+const zoneTexte = document.getElementById("texte-final");
+const boutonsLangue = document.querySelectorAll(".langues button");
+
+// 3) Affiche le texte dans la langue choisie
+function afficherTexte(lang) {
+  zoneTexte.textContent = textes[lang];
+  zoneTexte.setAttribute("lang", lang);
+  boutonsLangue.forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+}
+
+// 4) Lance les 4 étapes l'une après l'autre
+bouton.addEventListener("click", () => {
+  bouton.disabled = true;
+  resultat.hidden = true;
+  etapes.hidden = false;
+  const liste = etapes.querySelectorAll("li");
+  liste.forEach(li => li.className = "");
+
+  let i = 0;
+  function suivante() {
+    if (i > 0) liste[i - 1].className = "fini";
+    if (i === liste.length) {            // toutes les étapes sont terminées
+      afficherTexte("fr");
+      resultat.hidden = false;
+      bouton.disabled = false;
+      bouton.textContent = "Relancer la démonstration";
+      return;
+    }
+    liste[i].className = "en-cours";
+    i++;
+    setTimeout(suivante, 800);
+  }
+  suivante();
+});
+
+// 5) Changement de langue
+boutonsLangue.forEach(b => b.addEventListener("click", () => afficherTexte(b.dataset.lang)));
+</script>
+</body>
+</html>
